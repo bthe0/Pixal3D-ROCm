@@ -99,8 +99,14 @@ class Pixal3DMVImageTo3DPipeline(Pixal3DImageTo3DPipeline):
         distance=None,
         mesh_scale=1.0,
         grid_resolution_override: int = None,
-    ) -> dict:
-        """Multi-view proj conditioning for the shape / texture stages (sparse tokens)."""
+        cached_z: Optional[torch.Tensor] = None,
+        return_z: bool = False,
+    ) -> Tuple[dict, None]:
+        """Multi-view proj conditioning for the shape / texture stages (sparse tokens).
+
+        Returns (cond_dict, None) to match the ROCm fork's single-view signature; the
+        fork's DINOv3 feature cache (cached_z) is single-view only and is ignored here.
+        """
         views = self._views_of(image)
         device = self.device
         if self.low_vram:
@@ -146,7 +152,7 @@ class Pixal3DMVImageTo3DPipeline(Pixal3DImageTo3DPipeline):
                 'global': torch.zeros_like(z_global),
                 'proj': SparseTensor(feats=torch.zeros_like(z_proj_sparse), coords=coords),
             },
-        }
+        }, None
 
     @torch.no_grad()
     def run_mv(self, views: dict, **kwargs):

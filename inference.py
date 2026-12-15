@@ -9,8 +9,8 @@ from PIL import Image
 
 os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
 # expandable_segments reduces fragmentation on both CUDA and ROCm allocators
-os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
-os.environ["PYTORCH_HIP_ALLOC_CONF"]  = "expandable_segments:True"
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+os.environ.setdefault("PYTORCH_HIP_ALLOC_CONF", "expandable_segments:True")
 # Enable AOTriton-backed flash / memory-efficient attention on AMD gfx1xxx GPUs.
 # Without this flag PyTorch SDPA silently falls back to the O(N²) math kernel.
 os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
@@ -27,7 +27,7 @@ import o_voxel
 # Constants & Defaults
 # ============================================================================
 
-MOGE_MODEL_NAME = "Ruicheng/moge-2-vitl"
+MOGE_MODEL_NAME = "microsoft/moge-2-vitl"
 MODEL_PATH = "TencentARC/Pixal3D"
 DEFAULT_DECIMATION_TARGET = 300_000
 DEFAULT_TEXTURE_SIZE = 4096
